@@ -1,0 +1,25 @@
+﻿Device: cuda | Training: 240 images | Validation: 24
+Gray-fill baseline error: 0.1114
+Trainable parameters: 7,872
+iter     1 | training 0.1159 | valid 0.1504 (gray 0.1114) |     11s
+iter   100 | training 0.0568 | valid 0.0648 (gray 0.1114) |     43s
+iter   200 | training 0.0452 | valid 0.0570 (gray 0.1114) |     74s
+iter   300 | training 0.0409 | valid 0.0482 (gray 0.1114) |    106s
+iter   400 | training 0.0340 | valid 0.0363 (gray 0.1114) |    137s
+iter   500 | training 0.0319 | valid 0.0389 (gray 0.1114) |    168s
+iter   600 | training 0.0284 | valid 0.0365 (gray 0.1114) |    199s
+iter   700 | training 0.0288 | valid 0.0315 (gray 0.1114) |    230s
+iter   800 | training 0.0249 | valid 0.0325 (gray 0.1114) |    261s
+iter   900 | training 0.0243 | valid 0.0332 (gray 0.1114) |    292s
+iter  1000 | training 0.0222 | valid 0.0266 (gray 0.1114) |    324s
+iter  1100 | training 0.0206 | valid 0.0241 (gray 0.1114) |    355s
+iter  1200 | training 0.0188 | valid 0.0233 (gray 0.1114) |    386s
+iter  1300 | training 0.0177 | valid 0.0242 (gray 0.1114) |    418s
+iter  1400 | training 0.0183 | valid 0.0244 (gray 0.1114) |    449s
+iter  1500 | training 0.0191 | valid 0.0224 (gray 0.1114) |    481s
+iter  1600 | training 0.0182 | valid 0.0233 (gray 0.1114) |    512s
+iter  1700 | training 0.0166 | valid 0.0224 (gray 0.1114) |    543s
+iter  1800 | training 0.0163 | valid 0.0218 (gray 0.1114) |    575s
+iter  1900 | training 0.0164 | valid 0.0221 (gray 0.1114) |    606s
+iter  2000 | training 0.0169 | valid 0.0216 (gray 0.1114) |    637s
+Completed in 637s; outputs in runs\grid
