@@ -1,0 +1,26 @@
+﻿Device: cuda | Training: 240 images | Validation: 24
+Gray-fill baseline error: 0.1114
+Trainable parameters: 7,872
+Pool of 256 states, 2 refreshed per batch of 8
+iter     1 | training 0.1081 | valid 64p 0.1512 | valid 256p 0.9692 (gray 0.1114) | age     2 |     19s
+iter   100 | training 0.0597 | valid 64p 0.0711 | valid 256p 0.1317 (gray 0.1114) | age   126 |    102s
+iter   200 | training 0.0504 | valid 64p 0.0579 | valid 256p 0.0553 (gray 0.1114) | age   177 |    183s
+iter   300 | training 0.0404 | valid 64p 0.0516 | valid 256p 0.0486 (gray 0.1114) | age   201 |    264s
+iter   400 | training 0.0352 | valid 64p 0.0433 | valid 256p 0.0487 (gray 0.1114) | age   218 |    344s
+iter   500 | training 0.0312 | valid 64p 0.0411 | valid 256p 0.0404 (gray 0.1114) | age   217 |    424s
+iter   600 | training 0.0280 | valid 64p 0.0376 | valid 256p 0.0386 (gray 0.1114) | age   220 |    506s
+iter   700 | training 0.0247 | valid 64p 0.0338 | valid 256p 0.0329 (gray 0.1114) | age   216 |    586s
+iter   800 | training 0.0227 | valid 64p 0.0368 | valid 256p 0.0374 (gray 0.1114) | age   221 |    666s
+iter   900 | training 0.0221 | valid 64p 0.0291 | valid 256p 0.0286 (gray 0.1114) | age   227 |    746s
+iter  1000 | training 0.0206 | valid 64p 0.0349 | valid 256p 0.0356 (gray 0.1114) | age   235 |    826s
+iter  1100 | training 0.0171 | valid 64p 0.0269 | valid 256p 0.0225 (gray 0.1114) | age   219 |    905s
+iter  1200 | training 0.0170 | valid 64p 0.0277 | valid 256p 0.0249 (gray 0.1114) | age   240 |    986s
+iter  1300 | training 0.0160 | valid 64p 0.0261 | valid 256p 0.0217 (gray 0.1114) | age   231 |   1065s
+iter  1400 | training 0.0162 | valid 64p 0.0259 | valid 256p 0.0215 (gray 0.1114) | age   218 |   1144s
+iter  1500 | training 0.0159 | valid 64p 0.0265 | valid 256p 0.0221 (gray 0.1114) | age   212 |   1226s
+iter  1600 | training 0.0154 | valid 64p 0.0246 | valid 256p 0.0219 (gray 0.1114) | age   213 |   1308s
+iter  1700 | training 0.0151 | valid 64p 0.0247 | valid 256p 0.0200 (gray 0.1114) | age   216 |   1389s
+iter  1800 | training 0.0149 | valid 64p 0.0253 | valid 256p 0.0204 (gray 0.1114) | age   222 |   1468s
+iter  1900 | training 0.0146 | valid 64p 0.0244 | valid 256p 0.0205 (gray 0.1114) | age   214 |   1546s
+iter  2000 | training 0.0148 | valid 64p 0.0241 | valid 256p 0.0191 (gray 0.1114) | age   214 |   1626s
+Completed in 1626s; outputs in runs\grid_pool
