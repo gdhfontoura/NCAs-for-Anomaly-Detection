@@ -1,0 +1,6 @@
+{
+  "kind": "nca",
+  "channels": 16,
+  "hidden": 96,
+  "provenance": "architecture inferred from checkpoint tensor shapes"
+}
