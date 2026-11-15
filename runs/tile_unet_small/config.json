@@ -1,0 +1,10 @@
+{
+  "kind": "unet",
+  "widths": [
+    8,
+    12,
+    16
+  ],
+  "convs": 1,
+  "provenance": "historical architecture configuration"
+}
