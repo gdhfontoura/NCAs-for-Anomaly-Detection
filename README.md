@@ -174,16 +174,50 @@ A 256-pixel region includes the borders of the resized image. The 224-pixel regi
 
 ## Setup
 
-Use Python 3.13 and a compatible pair of PyTorch and torchvision builds. The original Windows GPU environment used torch 2.13.0+rocm10.1.0, torchvision 0.28.0+rocm10.1.0, NumPy 2.5.3 and Pillow 12.3.0. GPU builds must match the device and driver. The standard installation below is suitable for running the CPU checks with a supported Python installation.
+From a terminal with Git and Python 3.13 installed:
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python test_project.py
+```sh
+git clone https://github.com/gdhfontoura/NCAs-for-Anomaly-Detection.git
+cd NCAs-for-Anomaly-Detection
 ```
 
-Run commands from the root of `nca-for-anomaly-detection`. External datasets and pretrained feature weights are excluded from Git by the `data/` rule. A clone includes the 39 trained model checkpoints in `runs/` and can run the regression tests immediately after dependency installation. Training and evaluation on MVTec AD also require the external files. To set up those experiments, extract each MVTec AD texture to `data/mvtec/<category>/{train,test,ground_truth}` and download the two exact weight files below to `data/`. Preserve the dataset license supplied with the images. [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) · [VGG-16 weights](https://download.pytorch.org/models/vgg16-397923af.pth) · [WideResNet-50-2 weights](https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth)
+Create and activate a virtual environment. On Windows PowerShell:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+On Linux or macOS:
+
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+```
+
+Run the following from the project root on either platform:
+
+```sh
+python -m pip install -r requirements.txt
+python test_project.py
+python setup_data.py
+```
+
+The tests use the 39 trained checkpoints included in `runs/` and can run on CPU before downloading data. The setup command downloads about **2.97 GB** into `data/`, including all five MVTec AD textures, their annotations and licenses, and the VGG-16 and WideResNet-50-2 weights used by the experiments. It checks each file against the SHA-256 recorded for the experimental copy. Rerun the same command after an interruption to reuse verified files. The external files are excluded from Git.
+
+For a smaller first run, use `python setup_data.py --categories grid` in place of the full download. This prepares grid and both feature networks. To verify an existing installation offline, run `python setup_data.py --check` (add `--categories grid` for a grid-only installation).
+
+The texture download uses a pinned public mirror of MVTec AD. The images and masks retain their CC BY-NC-SA 4.0 license. The weights are downloaded from PyTorch. [Original dataset](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [Dataset mirror and revision](https://huggingface.co/datasets/foersben/mvtec-ad/tree/c75b39616f84db43677bcc8228caaafaf5096d7f) · [VGG-16 weights](https://download.pytorch.org/models/vgg16-397923af.pth) · [WideResNet-50-2 weights](https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth)
+
+### First inspection
+
+Use the trained grid model on real test photographs with a small image size and a short rollout:
+
+```sh
+python detect.py --category grid --runs grid_grid --size 64 --center 56 --steps 2 --block-sizes 8 --output results/first_inspection
+```
+
+Open `results/first_inspection/figs/detection_grid_grid_8.png` to see the inputs, annotations, reconstructions and anomaly maps. The published measurements use 256-pixel images and longer rollouts. The full experiments are computationally intensive on CPU. For GPU execution, install a compatible PyTorch and torchvision pair for your device and driver. The original Windows GPU environment used torch 2.13.0+rocm10.1.0, torchvision 0.28.0+rocm10.1.0, NumPy 2.5.3 and Pillow 12.3.0.
 
 ## Training
 
@@ -198,7 +232,7 @@ Each new run has its own directory under `runs/` with the configuration, CSV log
 
 ```powershell
 # Inspect the included grid checkpoint or the newly trained model.
-python score.py --categories grid --suffix _grid --name grid_seed0
+python score.py --categories grid --suffix _grid --name grid_seed0_local
 python score.py --categories grid --suffix _demo --name grid_demo
 
 # All five categories, each of three trained seeds. Each file includes both regions.
